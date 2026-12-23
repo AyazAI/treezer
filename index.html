@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treezer: a printable AI for your fridge door</title>
+<meta name="description" content="Drop in a spreadsheet and get a yes/no chart you can print and stick on the fridge, with its accuracy measured on rows it never saw.">
+<meta property="og:title" content="Treezer: a printable AI for your fridge door">
+<meta property="og:description" content="Drop in a spreadsheet. Get an AI you can stick on the fridge.">
+<meta property="og:image" content="https://ayazai.github.io/treezer/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='1' width='22' height='30' rx='4' fill='%232f9ea0'/%3E%3Cpath d='M5 11h22' stroke='%23123' stroke-width='2'/%3E%3Cpath d='M9 5v3M9 15v7' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="door freezer">
+  <h1 aria-label="Treezer"></h1>
+  <div class="pitch">
+    <p>Drop in a spreadsheet. Get an AI you can stick on the fridge.</p>
+    <div class="load">
+      <button class="big" id="open">Open a CSV</button>
+      <button class="big quiet" id="paste">Paste a table</button>
+      <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv" hidden>
+    </div>
+  </div>
+  <nav aria-label="Examples"><span>Or try one:</span><span id="samples"></span></nav>
+</header>
+
+<main class="door fridge">
+  <aside class="list" id="settings">
+    <label for="target">What should it answer?</label>
+    <select id="target"></select>
+    <label class="limit" id="limitrow">Split at <input id="limit" type="number" step="any"></label>
+    <fieldset>
+      <legend>What may it ask about?</legend>
+      <p class="hint">Untick anything you couldn't answer standing at the fridge.</p>
+      <div id="clues"></div>
+      <p class="hint" id="skipped"></p>
+    </fieldset>
+    <label for="size">How big?</label>
+    <select id="size"><option value="auto">Whatever works best</option></select>
+    <label for="hide">Which rows are hidden for the test?</label>
+    <select id="hide"><option value="random">A random 3 in 10</option><option value="last">The last 3 in 10</option></select>
+  </aside>
+  <aside class="list" id="received" hidden>
+    <p><b>Someone sent you this chart.</b></p>
+    <p>The link holds the chart and its score. The rows it learned from stayed with whoever made it.</p>
+    <p>To make your own, open a CSV or try an example.</p>
+  </aside>
+
+  <section class="stage">
+    <div class="bar">
+      <button id="print" class="big">Print it</button>
+      <button id="ask">Ask me the questions</button>
+      <button id="test">Run the test again</button>
+      <button id="png">Save picture</button>
+      <button id="share">Copy link</button>
+      <span class="paper"><label for="paper">Paper</label>
+      <select id="paper"><option value="A4">A4</option><option value="Letter">US Letter</option></select>
+      <select id="turn" aria-label="Which way up"><option value="auto">Best fit</option><option value="wide">Wide</option><option value="tall">Tall</option></select></span>
+    </div>
+    <div class="asker" id="asker" hidden aria-live="polite"></div>
+    <p class="problem" id="problem" role="alert" hidden></p>
+    <div class="hung"><svg id="sheet" xmlns="http://www.w3.org/2000/svg" role="img"></svg><i class="pin a"></i><i class="pin b"></i></div>
+    <div class="notes" id="notes"></div>
+  </section>
+</main>
+
+<footer class="kick">
+  <p>Your spreadsheet stays in this tab. Nothing is uploaded. <a href="https://github.com/AyazAI/treezer">Code and method</a></p>
+</footer>
+
+<dialog id="pastebox">
+  <form method="dialog">
+    <label for="pasted">Copy cells from any spreadsheet, with the column names on top, and paste them here.</label>
+    <textarea id="pasted" spellcheck="false"></textarea>
+    <div><button value="cancel" class="big quiet">Cancel</button> <button value="ok" class="big">Use this table</button></div>
+  </form>
+</dialog>
+<script src="brain.js"></script>
+<script src="packed.js"></script>
+<script src="sheet.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
